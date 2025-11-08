@@ -1,0 +1,543 @@
+/* Background: soft gradient */
+body {
+  margin: 0;
+  height: 100;
+  background: linear-gradient(135deg, #ffcedbba,  #e7cdff);
+  background-size: cover;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: "Poppins", sans-serif;
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden; /* prevents flicker scrollbars */
+}
+
+.container {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow-y: auto;   /* allows vertical scrolling */
+
+}
+
+
+/* Random floating points */
+.point {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.944);
+  border-radius: 50%;
+  animation: float 10s linear infinite;
+  opacity: 0.6;
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: translateY(-30px) scale(1.2);
+    opacity: 0.4;
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 0.8;
+  }
+}
+
+
+/* --- Layout positions to match Canva design --- */
+
+/* CD top-left */
+/* CSS - fully scalable */
+/* Compact player container */
+.player {
+  position: absolute;
+  top: 150px;
+  left: 40px;
+  width: 120px;               /* keeps player compact */
+  padding: 0.5em;
+  background-color: transparent; /* no grey box */
+  text-align: center;
+  font-family: sans-serif;
+  font-size: 0.85em;
+
+}
+
+/* Sticker image */
+.stickerr {
+
+   right: 80px;
+  width: 10%;             /* fits player width */
+
+  
+  transition: transform 0.3s ease, filter 0.3s ease; /* smooth hover effects */
+  cursor: pointer;
+   position: absolute;
+  top: 0px;
+  left: 45px;
+  
+ 
+  /* shadow directly on the sticker */
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.3));
+}
+
+/* Hover effect: lift sticker with stronger shadow */
+.stickerr:hover {
+  transform: translateY(-5px);   /* move sticker up slightly */
+  filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.5));
+}
+
+/* Progress bar container */
+.progress-bar {
+  width: 100%;
+  top: 6px;
+  height: 10px;
+  background-color: #ccc;       /* grey background */
+  border-radius: 6px;
+  cursor: pointer;
+  position: relative;
+  margin-bottom: 0.5em;
+  overflow: hidden;
+}
+
+/* Progress fill */
+.progress {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 0%;
+  background-color: #ad3d8db9;       /* white progress */
+  transition: width 0.2s linear;
+}
+
+/* Time display */
+.time {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75em;
+  color: #121010;
+  margin-bottom: 0.5em;
+
+}
+
+/* Controls */
+.controls {
+  display: flex;
+  justify-content: center;
+  gap: 0.5em;
+   top:70px;
+}
+
+button {
+  background: none;
+  border: none;
+  color: #f95faeca;
+  font-size: 1.1em;
+  cursor: pointer;
+  padding:3px;
+  transition: color 0.2s ease;
+  
+}
+
+button:hover {
+  color: #bc22aa;
+}
+
+.envelope img {
+  width: 100px; /* smaller size — adjust this as you like */
+  height: auto;
+  
+}
+
+/* Envelopes container */
+
+
+/* Each envelope */
+.envelope {
+    
+  position: absolute;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+  pointer-events: auto; /* re-enable clicking on envelopes */
+}
+
+/* Hover animation */
+.envelope:hover img {
+  transform: scale(1.1) rotate(-5deg);
+}
+
+
+
+/* Individual envelope positions (near cake — tweak these %) */
+.envelope:nth-child(1) {
+  top: 15%;
+  left: 40%;
+ 
+}
+
+.envelope:nth-child(2) {
+  top: 40%;
+  left: 25%;
+  transform: rotate(8deg);
+}
+
+
+.envelope:nth-child(3) {
+  top: 65%;
+  left: 60%;
+  transform: rotate(-8deg);
+}
+
+.envelope:nth-child(4) {
+  top: 80%;
+  left: 35%;
+  transform: rotate(7deg);
+}
+
+
+/*letters*/
+.letters {
+  position: relative;
+  top: 55%;       /* move the whole group up/down */
+  left: 20%;      /* move the whole group closer/farther from cake */
+  transform: translate(-50%, -50%);
+ width: 300px;   /* area envelopes can float in */
+  height: 300px;
+   z-index: 10;
+  pointer-events: none; /* makes sure cake hover works too */
+  
+}
+
+
+/* Make letters responsive and stay inside screen */
+.letters-text .letter {
+  max-width: 90vw;       /* width relative to screen */
+ 
+  transform: translate(-50%, 0); /* center horizontally */
+  word-wrap: break-word; /* wrap long words */
+  overflow-wrap: break-word;
+  box-sizing: border-box; 
+  padding: 10px; 
+}
+
+
+
+/* Make font smaller on smaller screens */
+@media (max-width: 576px) {
+
+}
+
+
+
+
+/* Envelope positions */
+.envelope1 { position: absolute; top: 15%; left: 40%; }
+.envelope2 { position: absolute; top: 40%; left: 25%; transform: rotate(8deg); }
+.envelope3 { position: absolute; top: 65%; left: 60%; transform: rotate(-8deg); }
+.envelope4 { position: absolute; top: 80%; left: 35%; transform: rotate(7deg); }
+
+/* Letters independent from envelopes */
+.letters-text .letter {
+  position: absolute;
+  max-width: 300px;
+ 
+ flex-wrap: nowrap;
+   border-radius: 10px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+  font-size: 16px;
+  line-height: 1.4;
+  word-wrap: break-word;
+  display: none;  /* initially hidden */
+  transform: rotate(0deg); /* straighten text */
+  overflow-y: auto; /* scroll if text too long */
+  max-height: 70vh; /* limit height for long letters */
+}
+
+/* Position each letter relative to screen */
+.letter1 {
+ word-wrap: break-word; /* wrap long words */
+  bottom: 45%;
+  right:60%;
+  position: absolute;
+  transform: translate(-50%, 0); /* center horizontally */
+  width: 200px;
+  max-height: 10px;
+  padding: 15px;
+  background-color: #ffc4cdd4; /* background color */
+  color: #0e0502; /* text color */
+  font-size: 18px;
+  font-family: 'Arial', sans-serif;
+  border-radius: 12px;
+  border: 1px solid #f7a2cd;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+  overflow-y: auto; /* scroll if text is long */
+  display: none; /* hidden by default */
+   z-index: 10;
+}
+
+.letter2 {
+  word-wrap: break-word; /* wrap long words */
+  bottom: 30%;
+  right: 80%;
+  position: absolute;
+  transform: translate(-50%, 0);
+  width: 150px;
+  max-height: 60vh;
+  padding: 15px;
+  background-color: #f7b8edbe;
+  color: #010901;
+  font-size: 17px;
+  border-radius: 12px;
+  border: 1px solid #f683d0e1;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+  overflow-y: auto;
+  display: none;
+   z-index: 10;
+}
+
+.letter3 {
+    word-wrap: break-word; /* wrap long words */
+  top: 65%;
+  right: 60%;
+  position: absolute;
+  transform: translate(-50%, 0);
+  width: 150px;
+  max-height: 60vh;
+  padding: 15px;
+  background-color: #f78484d0;
+  color: #010407;
+  font-size: 18px;
+  border-radius: 12px;
+  border: 1px solid #ff6363d6;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+  overflow-y: auto;
+  display: none;
+   z-index: 10;
+}
+
+.letter4 {
+  word-wrap: break-word; /* wrap long words */
+  bottom: 10%;
+  right: 80%;
+  position: absolute;
+  transform: translate(-50%, 0);
+  width: 150px;
+  max-height: 60vh;
+  padding: 15px;
+  background-color: #88abfcbb;
+  color: #040608;
+  font-size: 18px;
+  border-radius: 12px;
+  border: 1px solid #6eb4ffcd;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+  overflow-y: auto;
+  display: none;
+   z-index: 10;
+}
+
+
+/* Cake container and image */
+.cake {
+  position: absolute;
+  top: 60%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.cake img {
+  width: 250px;
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.cake img:hover {
+  transform: scale(1.05);
+  filter: drop-shadow(0 0 10px pink);
+}
+
+/* Cake title (completely independent) */
+.cake-title {
+  position: absolute;  /* now relative to the page */
+  top: 40px;           /* distance from top of screen */
+  
+  font-family: Palatino,Bold;
+  font-size:50px;
+  color: rgb(230, 137, 137);
+  text-shadow: 0 0 10px rgba(245, 134, 151, 0.865);
+  letter-spacing: 2px;
+}
+
+
+/* Remove flex stacking for individual control */
+.photos {
+ position: absolute;
+  top: 10px; /* move all photos higher */
+  right: 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+   width: 130px;
+  height: 160px;
+}
+
+/* Individual photo frames */
+.photo1 {
+  position: absolute;
+  top: 100px;
+  right: 80px;
+  width: 130px;
+  height: 160px;
+  background: rgba(255, 192, 203, 0.3); /* light pink glassy */
+ 
+  border-radius: 10px;
+  box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+  backdrop-filter: blur(6px);
+  transition: transform 0.3s ease;
+  transform: rotate(-5deg);
+}
+
+.photo2 {
+  position: absolute;
+  top: 250px;
+  right: 50px;
+  width: 135px;
+  height: 165px;
+  background: rgba(255, 192, 203, 0.3);
+ 
+  border-radius: 10px;
+  box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+  backdrop-filter: blur(6px);
+  transform: rotate(8deg);
+}
+
+.photo3 {
+  position: absolute;
+  top: 400px;
+  right: 100px;
+  width: 120px;
+  height: 150px;
+  background: rgba(255, 192, 203, 0.3);
+  
+  border-radius: 10px;
+  box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+  backdrop-filter: blur(6px);
+  transform: rotate(-3deg);
+}
+
+/* Hover effect remains the same */
+.photo1:hover,
+.photo2:hover,
+.photo3:hover {
+  transform: scale(1.05) rotate(0deg); /* slight straighten on hover */
+}
+
+
+/* Stickers layer (yellow dots) */
+/* Stickers layer */
+.stickers {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none; /* clicks pass through stickers */
+   transition: transform 0.3s ease, filter 0.3s ease; /* smooth hover effects */
+  z-index: 0;
+   transform: translateY(-5px);   /* move sticker up slightly */
+  filter: drop-shadow(0 8px 12px rgba(227, 66, 141, 0.5));
+
+  /* shadow directly on the sticker */
+  filter: drop-shadow(0 4px 6px rgba(241, 129, 168, 0.899));
+}
+
+/* Each sticker image */
+.sticker.placeholder {
+  position: absolute;
+   z-index: 0;
+  object-fit: contain;    /* keeps image proportions */
+  
+}
+
+/* Sticker positions */
+.sticker.placeholder:nth-child(1) { top: 40%; left: 5%; width: 100px; height: 100px;}
+.sticker.placeholder:nth-child(2) { z-index: 0; top: 80%; left: 10px; width: 170px; height: 170px;  transform: rotate(-10deg);}
+.sticker.placeholder:nth-child(3) { top: 15%; right: 100%;width: 300px; height: 200px; }
+.sticker.placeholder:nth-child(4) {width: 300px; height: 150px;  }
+
+
+/* RESPONSIVE FIXES */
+@media screen and (max-width: 768px) {
+  /* Scale cake and keep center */
+  .cake {
+    transform: translate(-50%, -50%) scale(0.7);
+  }
+
+  /* Cake title */
+  .cake-title {
+    font-size: 28px;
+    top: 20px;
+  }
+
+  /* Envelopes scale */
+  .envelope img {
+    width: 70px;
+  }
+
+  /* Letters scale and wrap better */
+  .letters-text .letter {
+   
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+  }
+
+ 
+
+  /* Photos scale down */
+  .photo1, .photo2, .photo3 {
+    width: 90px;
+    height: 110px;
+  }
+
+  /* Adjust photo positions for phone */
+  .photo1 { top: 90px; right: 20px; }
+  .photo2 { top: 220px; right: 10px; }
+  .photo3 { top: 340px; right: 15px; }
+
+  /* Stickers scale down */
+  .sticker.placeholder {
+    width: 70px !important;
+    height: 70px !important;
+  }
+
+  /* Player scale down */
+  .player {
+    width: 90px;
+    top: 80px;
+    left: 20px;
+    font-size: 0.75em;
+  }
+
+  .stickerr {
+    width: 60px;
+    left: 15px;
+    top: 0;
+  }
+}
+
+/* Optional: further scale for very small phones */
+@media screen and (max-width: 480px) {
+  .cake { transform: translate(-50%, -50%) scale(0.6); }
+  .cake-title { font-size: 22px; top: 15px; }
+  .envelope img { width: 60px; }
+  
+  .photo1, .photo2, .photo3 { width: 70px; height: 90px; }
+  .sticker.placeholder { width: 50px !important; height: 50px !important; }
+  .player { width: 70px; font-size: 0.7em; top: 60px; left: 10px; }
+  .stickerr { width: 50px; left: 10px; top: 0; }
+}

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>tcas</title>
+   <link rel="stylesheet" href="bday.css">
+</head>
+<body>
+    <div class="points"></div>
+   
+<!-- Cake title independent -->
+<h2 class="cake-title">Happy Dee Day</h2>
+  <div class="container">
+
+<!-- Sticker-style compact music player -->
+  <img src="images/images/imagescat-sticker.png" alt="Cat Sticker" class="stickerr">
+<div class="player">
+  <div class="progress-bar" id="progress-bar">
+    <div class="progress" id="progress"></div>
+  </div>
+
+  <div class="time" >
+    <span id="current-time">0:00</span>
+    <span id="duration">0:00</span>
+  </div>
+
+  <div class="controls" >
+    <button id="prev">&#9664;&#9664;</button>
+    <button id="play">&#9654;</button>
+    <button id="next">&#9654;&#9654;</button>
+  </div>
+
+  <audio id="audio"></audio>
+</div>
+
+    <!-- 3. Envelopes with letters -->
+<div class="letters">
+  <div class="envelope envelope1">
+    <img src="images/envelopes/imagesenvelopesdc13bc23782859e098b7457b109ce83a2-Photoroom.png" alt="Envelope 1">
+  </div>
+  <div class="envelope envelope2">
+    <img src="images/envelopes/imagesenvelopesdc13bc9623782859e098b457b109ce83a2-Photoroom.png" alt="Envelope 2">
+  </div>
+  <div class="envelope envelope3">
+    <img src="images/envelopes/imagesenvelopesdc13bc23782859e098b258457b109ce83a2-Photoroom.png" alt="Envelope 3">
+  </div>
+  <div class="envelope envelope4">
+    <img src="images/envelopes/imagesenvelopesdc13bc243782859e098b457b109ce83a2-Photoroom.png" alt="Envelope 4">
+  </div>
+</div>
+
+<!-- Letters separated for styling -->
+<div class="letters-text">
+  <div class="letter letter1">Happy Birthday mommy! one year older, one year hotter👅</div>
+  <div class="letter letter2">دعائي الحلوة سنة سعيدة عليك و إن شاء اللّٰه القادم اسعد اتمنالك دوام السعادة وراحة البال لأنك يا عسلي الحلو تستاهليها 🌷</div>
+  <div class="letter letter3"> أتمنى تكون سنينك كلها سعادة أفراح رضا وراحة بال 
+وأتمنى تحقّقين اللي تبينه وتعيشين بالطريقة اللي تبينها
+وتكونين محفوفة بالحُب دايم💗
+
+</div>
+  <div class="letter letter4">كل عام وانتتت بخيررر طيطططط يارب أعوام سعيدة وجميلة زيك
+اوحيبوكي 🥳🥳🎀💖💖💖😔
+</div>
+</div>
+
+   <!-- 4. Cake in the center -->
+<div class="cake">
+  <img src="images/cake/cake.png1" alt="Birthday Cake">
+</div>
+
+<div class="photos">
+  <div class="photo-frame photo1">
+    <img src="images/frame/frame1.jpg" alt="Photo 1" class="photo-img" height="160px" width="130px">
+  </div>
+  <div class="photo-frame photo2">
+    <img src="images/frame/frame2.jpg" alt="Photo 2" class="photo-img"height="165px" width="135px">
+  </div>
+  <div class="photo-frame photo3">
+    <img src="images/frame/frame3.jpg" alt="Photo 3" class="photo-img" height="160px" width="130px">
+  </div>
+</div>
+
+    <!-- 6. Stickers placeholders -->
+   <div class="stickers">
+  <img src="images/sticker.png/image-Photoroom.png" class="sticker placeholder" style="top:40%; left:5%;"/>
+  <img src="images/sticker.png/2325290_971 (1).png" class="sticker placeholder"/>
+  <img src="images/sticker.png/2325290_971.png" class="sticker placeholder" style="top:15%; left:80%;"/>
+  <img src="images/sticker.png/image-Photoroo4m.png" class="sticker placeholder" style="top:80%; left:75%;"/>
+</div>
+
+  </div>
+
+<script>
+  const pointsContainer = document.querySelector('.points');
+
+  // create 60 random points
+  for (let i = 0; i < 60; i++) {
+    const point = document.createElement('span');
+    point.classList.add('point');
+    point.style.top = Math.random() * 100 + 'vh';
+    point.style.left = Math.random() * 100 + 'vw';
+    point.style.animationDelay = Math.random() * 10 + 's';
+    pointsContainer.appendChild(point);
+  }
+</script>
+
+<script>
+document.querySelectorAll('.envelope').forEach((envelope, i) => {
+  const letter = document.querySelectorAll('.letter')[i];
+
+  envelope.addEventListener('click', () => {
+    letter.style.display = (letter.style.display === 'block') ? 'none' : 'block';
+  });
+});
+</script>
+
+<script>
+// 🎧 List of songs
+const songs = [
+  { src: "images/music/Mitski - My Love Mine All Mine.mp3" },
+  { src: "images/music/Cigarettes After Sex - Don't Let Me Go [Lyrics].mp3" },
+  { src: "music/song3.mp3" }
+];
+
+// Elements
+const audio = document.getElementById('audio');
+const playBtn = document.getElementById('play');
+const prevBtn = document.getElementById('prev');
+const nextBtn = document.getElementById('next');
+const progress = document.getElementById('progress');
+const progressBar = document.getElementById('progress-bar');
+const currentTimeEl = document.getElementById('current-time');
+const durationEl = document.getElementById('duration');
+
+let songIndex = 0;
+let isPlaying = false;
+
+// Load song
+function loadSong(song) {
+  audio.src = song.src;
+}
+
+// Play / Pause
+function playSong() {
+  isPlaying = true;
+  audio.play();
+  playBtn.innerHTML = "&#10073;&#10073;"; // pause icon
+}
+
+function pauseSong() {
+  isPlaying = false;
+  audio.pause();
+  playBtn.innerHTML = "&#9654;"; // play icon
+}
+
+// Toggle play/pause
+playBtn.addEventListener('click', () => isPlaying ? pauseSong() : playSong());
+
+// Next song
+nextBtn.addEventListener('click', () => {
+  songIndex = (songIndex + 1) % songs.length;
+  loadSong(songs[songIndex]);
+  playSong();
+});
+
+// Previous song
+prevBtn.addEventListener('click', () => {
+  songIndex = (songIndex - 1 + songs.length) % songs.length;
+  loadSong(songs[songIndex]);
+  playSong();
+});
+
+// Update progress and time
+audio.addEventListener('timeupdate', () => {
+  if (audio.duration) {
+    const progressPercent = (audio.currentTime / audio.duration) * 100;
+    progress.style.width = `${progressPercent}%`;
+
+    let currentMinutes = Math.floor(audio.currentTime / 60);
+    let currentSeconds = Math.floor(audio.currentTime % 60);
+    if (currentSeconds < 10) currentSeconds = "0" + currentSeconds;
+    currentTimeEl.textContent = `${currentMinutes}:${currentSeconds}`;
+  }
+});
+
+// Set duration when metadata loads
+audio.addEventListener('loadedmetadata', () => {
+  let durationMinutes = Math.floor(audio.duration / 60);
+  let durationSeconds = Math.floor(audio.duration % 60);
+  if (durationSeconds < 10) durationSeconds = "0" + durationSeconds;
+  durationEl.textContent = `${durationMinutes}:${durationSeconds}`;
+});
+
+// Click progress bar to seek
+progressBar.addEventListener('click', (e) => {
+  const width = progressBar.clientWidth;
+  const clickX = e.offsetX;
+  const duration = audio.duration;
+  audio.currentTime = (clickX / width) * duration;
+});
+
+// Auto next song
+audio.addEventListener('ended', () => nextBtn.click());
+
+// Load first song
+loadSong(songs[songIndex]);
+</script>
+</body>
+</html>
+
+
